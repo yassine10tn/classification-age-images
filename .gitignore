@@ -1,0 +1,14 @@
+# Données volumineuses (le dataset se télécharge depuis Roboflow, voir README)
+dataset/
+crops/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Système
+.DS_Store
+Thumbs.db

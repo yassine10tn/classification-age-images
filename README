@@ -1,0 +1,65 @@
+# Classification d'images : Enfant / Adulte / Âgé
+
+Projet Data Science (Master DSSD, ESEN, Université de la Manouba), encadré par Dr Riadh Bouslimi.
+
+Pipeline complet de classification d'images de personnes en trois catégories d'âge
+(**adult**, **child**, **elderly**) avec des méthodes classiques de machine learning :
+extraction de caractéristiques (HOG + histogramme de couleurs) puis comparaison de
+**KNN**, **arbre de décision** et **Naive Bayes**.
+
+## Résultats (jeu de test, 145 images)
+
+| Modèle | Accuracy | F1 (macro) |
+|--------|----------|------------|
+| **KNN** (k = 1, euclidienne) | **0,738** | **0,736** |
+| Naive Bayes (GaussianNB) | 0,641 | 0,623 |
+| Arbre de décision (gini, profondeur 10) | 0,566 | 0,565 |
+
+Le rapport complet (PDF) est dans le dossier `docs/`.
+
+## Étapes du pipeline
+
+1. Extraction des personnes (crops) à partir des boîtes englobantes YOLOv8
+2. Filtrage de qualité (taille ≥ 40 px, ratio h/l entre 1,2 et 4, aire ≤ 25 % de l'image)
+3. Équilibrage des classes (321 images par classe, 963 au total)
+4. Redimensionnement 128×128 et normalisation [0, 1]
+5. Caractéristiques : HOG (1 764) + histogramme de couleurs (24) = 1 788
+6. Séparation stratifiée 70 % / 15 % / 15 % (graine 42)
+7. Réglage des hyperparamètres sur la validation, évaluation finale sur le test
+
+## Installation et exécution
+
+```bash
+git clone https://github.com/yassine10tn/classification-age-images.git
+cd classification-age-images
+python -m venv venv
+venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+```
+
+### Jeu de données
+
+Le dataset n'est pas inclus dans le dépôt (taille, licence). Le télécharger depuis
+[Roboflow Universe](https://universe.roboflow.com/kpz2/child-adult-elderly)
+au format **YOLOv8** (licence CC BY 4.0), puis le décompresser dans `dataset/` de sorte que
+`dataset/train`, `dataset/valid`, `dataset/test` et `dataset/data.yaml` existent.
+
+### Lancer le notebook
+
+Ouvrir `projet.ipynb` dans VS Code ou Jupyter et exécuter les cellules dans l'ordre.
+La cellule 3 génère le dossier `crops/`.
+
+## Structure
+
+```
+.
+├── projet.ipynb        notebook complet
+├── requirements.txt
+├── docs/               rapport PDF
+├── dataset/            (non versionné) export Roboflow
+└── crops/              (non versionné) personnes extraites
+```
+
+## Auteur
+
+Yassine Amri
